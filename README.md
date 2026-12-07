@@ -115,8 +115,11 @@ por `fecha_listo_para_entrega`) contra lo vendido, con el stock virtual del per�
 
 **Escritura (solo producción):** `cambiar_programacion` cambia el plan diario de `costos_programacion`
 desde hoy, sobre filas existentes. Siempre propone primero y solo aplica después de que el usuario confirma
-en el chat (el código lo exige). Usa un rol aparte con `UPDATE (plan)` y nada más
-(`sql/rol_produccion_escritura.sql`, variable `DB_URL_PRODUCCION_ESCRITURA`). Cada cambio queda en
+en el chat (el código lo exige). `mover_insumos` pasa líneas de receta de `costos_costos` de un
+producto a otro, con el mismo flujo de propuesta y confirmación. Usan un rol aparte con `UPDATE (plan)`
+de `costos_programacion` y `UPDATE (producto_id)` de `costos_costos`, y nada más
+(`sql/rol_produccion_escritura.sql` y `sql/rol_produccion_escritura_recetas.sql`, variable
+`DB_URL_PRODUCCION_ESCRITURA`). Cada cambio queda en
 `app.auditoria_sql` con el usuario y los valores anterior y nuevo. Ningún perfil puede incluir
 tablas deprecadas o sensibles (`TABLAS_NO_EXPONIBLES` en `agent/profiles.py`): la configuración no
 carga. Para habilitar a alguien, sumá el perfil a su entrada en `config/usuarios.yaml` (y que exista

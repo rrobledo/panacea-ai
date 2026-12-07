@@ -31,7 +31,10 @@ TABLAS_REQUERIDAS = {
     "remitos_vs_ventas": {"public.panacea_sales_v2", "public.pedidos_pedido", "public.pedidos_pedido_detalle",
                           "public.costos_productos"},
     "cambiar_programacion": {"public.costos_programacion", "public.costos_productos"},
+    "mover_insumos": {"public.costos_costos", "public.costos_productos", "public.costos_insumos"},
 }
+# Herramientas que escriben con el rol de escritura del perfil.
+HERRAMIENTAS_ESCRITURA = {"cambiar_programacion", "mover_insumos"}
 # Herramientas que leen config/lugares_venta.yaml y config/calendario_externo.yaml.
 HERRAMIENTAS_EXTERNAS = {"ventas_con_contexto", "impacto_variables", "contexto_proximos_dias", "remitos_vs_ventas"}
 
@@ -140,8 +143,9 @@ class Perfil(_Estricto):
             faltan = sorted(tablas - set(nombres)) if herramienta in self.herramientas else []
             if faltan:
                 raise ValueError(f"{herramienta} necesita las tablas {faltan}")
-        if "cambiar_programacion" in self.herramientas and self.escritura is None:
-            raise ValueError("cambiar_programacion necesita 'escritura' con la credencial del rol de escritura")
+        for herramienta in sorted(HERRAMIENTAS_ESCRITURA & set(self.herramientas)):
+            if self.escritura is None:
+                raise ValueError(f"{herramienta} necesita 'escritura' con la credencial del rol de escritura")
         return self
 
     @property

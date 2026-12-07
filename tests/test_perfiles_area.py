@@ -15,7 +15,7 @@ VENTAS_HERRAMIENTAS = ["perfil_datos", "describir_tabla", "resumen_ventas", "com
 HERRAMIENTAS_POR_AREA = {
     "compras": HERRAMIENTAS_AREA,
     "tesoreria": HERRAMIENTAS_AREA,
-    "produccion": ["describir_tabla", "consultar", "remitos_vs_ventas", "cambiar_programacion",
+    "produccion": ["describir_tabla", "consultar", "remitos_vs_ventas", "cambiar_programacion", "mover_insumos",
                    "solicitar_aclaraciones", "generar_artifact", "editar_artifact"],
 }
 TABLAS_REMITOS = ["public.pedidos_pedido", "public.pedidos_pedido_detalle", "public.sucursales_sucursal"]

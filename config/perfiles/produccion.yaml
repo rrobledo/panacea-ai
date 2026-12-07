@@ -74,7 +74,7 @@ base_datos:
       descripcion: Sucursales del sistema de pedidos (1 es la fábrica)
       diccionario: prompts/diccionarios/sucursales_sucursal.md
 
-herramientas: [describir_tabla, consultar, remitos_vs_ventas, cambiar_programacion,
+herramientas: [describir_tabla, consultar, remitos_vs_ventas, cambiar_programacion, mover_insumos,
                solicitar_aclaraciones, generar_artifact, editar_artifact]
 
 limites:
@@ -83,7 +83,8 @@ limites:
   max_herramientas_por_turno: 25
   presupuesto_tokens_por_turno: 200000
 
-# Rol con UPDATE solo sobre costos_programacion.plan (sql/rol_produccion_escritura.sql).
-# Lo usa únicamente cambiar_programacion, después de que el usuario confirma en el chat.
+# Rol con UPDATE solo sobre costos_programacion.plan (sql/rol_produccion_escritura.sql) y
+# costos_costos.producto_id (sql/rol_produccion_escritura_recetas.sql). Lo usan únicamente
+# cambiar_programacion y mover_insumos, después de que el usuario confirma en el chat.
 escritura:
   credencial_env: DB_URL_PRODUCCION_ESCRITURA

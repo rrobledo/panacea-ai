@@ -127,4 +127,5 @@ export const NOMBRES_HERRAMIENTAS: Record<string, string> = {
   contexto_proximos_dias: "Próximos días",
   remitos_vs_ventas: "Remitos contra ventas",
   cambiar_programacion: "Cambiar programación",
+  mover_insumos: "Mover insumos de receta",
 };

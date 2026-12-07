@@ -441,7 +441,7 @@ class Agente:
             log.exception("no se pudo registrar el uso de tokens")
 
     def _engine_escritura(self):
-        """Engine con el rol de escritura del perfil. Solo lo pide cambiar_programacion."""
+        """Engine con el rol de escritura del perfil. Solo lo piden las herramientas de escritura."""
         from agent.profiles import ErrorConfiguracion, engine_para
         if self.perfil.escritura is None:
             raise ErrorConfiguracion(f"El perfil {self.perfil.id} no tiene credencial de escritura")
